@@ -1,0 +1,46 @@
+<header class="bg-white border-b border-[#CBD5E1]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2.5 text-[#1E3A5F] font-semibold tracking-tight hover:opacity-85 transition-opacity">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <span class="font-display text-xl font-bold">VisionScope</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="Primary Navigation">
+        <a href="/" class="px-3 py-2 rounded transition-colors <%= activePage === 'home' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100' %>">Home</a>
+        <a href="/research" class="px-3 py-2 rounded transition-colors <%= activePage === 'research' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100' %>">Research</a>
+        <a href="/education" class="px-3 py-2 rounded transition-colors <%= activePage === 'education' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100' %>">Vision Education</a>
+        <a href="/lifestyle" class="px-3 py-2 rounded transition-colors <%= activePage === 'lifestyle' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100' %>">Lifestyle</a>
+        <a href="/survey" class="px-3 py-2 rounded transition-colors <%= activePage === 'survey' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100' %>">Survey</a>
+        <a href="/dashboard" class="px-3 py-2 rounded transition-colors <%= activePage === 'dashboard' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100' %>">Dashboard</a>
+        <a href="/admin/login" class="ml-2 px-3 py-1.5 rounded border border-[#CBD5E1] text-[#1E3A5F] hover:bg-[#E9EEF5] transition-colors <%= activePage === 'admin' ? 'bg-[#E9EEF5]' : '' %>">Admin</a>
+      </nav>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="md:hidden p-2 rounded border border-[#CBD5E1] text-[#1E3A5F] hover:bg-slate-100 cursor-pointer"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-[#CBD5E1] space-y-1 text-sm font-medium">
+      <a href="/" class="block px-3 py-2 rounded <%= activePage === 'home' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569]' %>">Home</a>
+      <a href="/research" class="block px-3 py-2 rounded <%= activePage === 'research' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569]' %>">Research</a>
+      <a href="/education" class="block px-3 py-2 rounded <%= activePage === 'education' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569]' %>">Vision Education</a>
+      <a href="/lifestyle" class="block px-3 py-2 rounded <%= activePage === 'lifestyle' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569]' %>">Lifestyle</a>
+      <a href="/survey" class="block px-3 py-2 rounded <%= activePage === 'survey' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569]' %>">Survey</a>
+      <a href="/dashboard" class="block px-3 py-2 rounded <%= activePage === 'dashboard' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569]' %>">Dashboard</a>
+      <a href="/admin/login" class="block px-3 py-2 rounded <%= activePage === 'admin' ? 'bg-[#E9EEF5] text-[#1E3A5F]' : 'text-[#475569]' %>">Admin</a>
+    </div>
+  </div>
+</header>

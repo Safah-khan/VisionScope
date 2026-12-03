@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main class="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+  <h1 class="text-3xl font-bold text-[#0F172A]">Research Overview &amp; Methodology</h1>
+  <p class="mt-3 text-[#475569] max-w-[70ch]">
+    VisionScope evaluates observational relationships between lifestyle habits, demographics, and visual acuity outcomes while keeping each data source independently traceable.
+  </p>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-semibold text-[#1E3A5F]">Verified Dataset Status</h2>
+    <div class="mt-4 overflow-x-auto bg-white border border-[#CBD5E1] rounded-md">
+      <table class="w-full text-left text-sm border-collapse">
+        <thead class="bg-[#E9EEF5] text-[#0F172A]">
+          <tr>
+            <th class="px-4 py-3 font-semibold border-b border-[#CBD5E1]">Dataset</th>
+            <th class="px-4 py-3 font-semibold border-b border-[#CBD5E1]">License</th>
+            <th class="px-4 py-3 font-semibold border-b border-[#CBD5E1]">Records</th>
+            <th class="px-4 py-3 font-semibold border-b border-[#CBD5E1]">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#CBD5E1]">
+          <tr>
+            <td class="px-4 py-3 font-medium">Harvard Dataverse (Guan et al., 2019)</td>
+            <td class="px-4 py-3">CC0 1.0</td>
+            <td class="px-4 py-3 tabular-nums">19,934 students (78 cols)</td>
+            <td class="px-4 py-3 text-emerald-700 font-medium">Downloaded &amp; Inspected</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-medium">UCI Refractive Errors (ID 568)</td>
+            <td class="px-4 py-3">Not specified</td>
+            <td class="px-4 py-3 tabular-nums">—</td>
+            <td class="px-4 py-3 text-[#A16207] font-medium">Unavailable (HTTP 404 / 0 Bytes)</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-medium">Kaggle Myopia Study (OLSM)</td>
+            <td class="px-4 py-3">See Kaggle page</td>
+            <td class="px-4 py-3 tabular-nums">—</td>
+            <td class="px-4 py-3 text-[#475569] font-medium">Auth Required</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

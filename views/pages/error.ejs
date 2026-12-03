@@ -1,0 +1,14 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main class="flex-1 max-w-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16">
+  <div class="bg-white border border-[#CBD5E1] rounded-md p-8">
+    <h1 class="text-2xl font-bold text-[#0F172A]">Error <%= statusCode %></h1>
+    <p class="mt-3 text-[#475569]"><%= message %></p>
+    <a href="/" class="mt-6 inline-block px-4 py-2 rounded bg-[#1E3A5F] text-white text-sm font-medium hover:bg-[#162d4a]">
+      Return Home
+    </a>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
