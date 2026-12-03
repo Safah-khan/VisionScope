@@ -1,0 +1,49 @@
+{
+  "name": "visionscope",
+  "version": "1.0.0",
+  "description": "A Artificial intelligence &amp; machine learning research project",
+  "main": "server.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev:server": "nodemon server.js",
+    "dev:css": "npx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/tailwind.css --watch",
+    "build:css": "npx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/tailwind.css --minify",
+    "dev": "concurrently -n \"CSS,APP\" -c \"cyan,green\" \"npm run dev:css\" \"npm run dev:server\"",
+    "test:node": "node --test tests/*.test.js",
+    "test:python": ".venv/bin/python -m unittest discover -s tests -v",
+    "test": "npm run test:node && npm run test:python",
+    "analysis": ".venv/bin/python python/inspection/inspect_datasets.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Safah-khan/VisionScope.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Safah-khan/VisionScope/issues"
+  },
+  "homepage": "https://github.com/Safah-khan/VisionScope#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.3.0",
+    "morgan": "^1.12.1",
+    "mysql2": "^3.26.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.1.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^4.3.5"
+  }
+}
