@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main class="flex-1 max-w-md mx-auto w-full px-4 sm:px-6 lg:px-8 py-14">
+  <div class="bg-white border border-[#CBD5E1] rounded-md p-6 sm:p-8">
+    <h1 class="text-2xl font-bold text-[#0F172A]">Administrator Login</h1>
+    <p class="mt-2 text-sm text-[#475569]">
+      Sign in to manage survey questions, review anonymized submissions, and export approved research CSVs.
+    </p>
+
+    <% if (error) { %>
+      <div class="mt-4 p-3 rounded bg-red-50 border border-red-300 text-red-900 text-sm" role="alert">
+        <%= error %>
+      </div>
+    <% } %>
+
+    <form action="/admin/login" method="POST" class="mt-6 space-y-4">
+      <div>
+        <label for="username" class="block text-sm font-medium text-[#0F172A]">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          required
+          autocomplete="username"
+          class="mt-1 w-full px-3 py-2 border border-[#CBD5E1] rounded text-sm"
+        />
+      </div>
+      <div>
+        <label for="password" class="block text-sm font-medium text-[#0F172A]">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          autocomplete="current-password"
+          class="mt-1 w-full px-3 py-2 border border-[#CBD5E1] rounded text-sm"
+        />
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded bg-[#1E3A5F] text-white text-sm font-medium hover:bg-[#162d4a] cursor-pointer">
+        Sign In
+      </button>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
