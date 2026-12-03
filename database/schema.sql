@@ -41,9 +41,23 @@ CREATE TABLE IF NOT EXISTS datasets (
   INDEX idx_datasets_status (access_status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 3. Survey questions (configurable for Module 4)
+-- 3. Survey sections (normalized grouping for multi-step survey)
+CREATE TABLE IF NOT EXISTS survey_sections (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  section_code VARCHAR(48) NOT NULL,
+  title VARCHAR(128) NOT NULL,
+  description VARCHAR(500) NULL,
+  display_order INT UNSIGNED NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_survey_sections_code (section_code),
+  INDEX idx_survey_sections_order (is_active, display_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 4. Survey questions (configurable for Module 4)
 CREATE TABLE IF NOT EXISTS survey_questions (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  section_id INT UNSIGNED NULL,
   question_code VARCHAR(64) NOT NULL,
   question_text VARCHAR(500) NOT NULL,
   question_type ENUM('single_choice', 'multi_choice', 'numeric', 'scale', 'text') NOT NULL,
@@ -53,23 +67,47 @@ CREATE TABLE IF NOT EXISTS survey_questions (
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uq_survey_questions_code (question_code),
-  INDEX idx_survey_questions_active_order (is_active, display_order)
+  INDEX idx_survey_questions_active_order (is_active, display_order),
+  INDEX idx_survey_questions_section (section_id, is_active, display_order),
+  CONSTRAINT fk_questions_section
+    FOREIGN KEY (section_id) REFERENCES survey_sections(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 4. Live web research survey responses (with explicit consent)
+-- 5. Live web research survey responses (with explicit consent & duplicate guard)
 CREATE TABLE IF NOT EXISTS survey_responses (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   response_uuid CHAR(36) NOT NULL,
   consent_given TINYINT(1) NOT NULL,
   consent_version VARCHAR(32) NOT NULL DEFAULT 'v1.0',
   age_group VARCHAR(32) NULL,
+  is_under_18 TINYINT(1) NOT NULL DEFAULT 0,
+  is_under_13 TINYINT(1) NOT NULL DEFAULT 0,
+  guardian_consent_given TINYINT(1) NOT NULL DEFAULT 0,
+  submission_token CHAR(64) NULL,
+  is_approved_for_export TINYINT(1) NOT NULL DEFAULT 1,
   submitted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uq_survey_responses_uuid (response_uuid),
+  UNIQUE KEY uq_survey_submission_token (submission_token),
   INDEX idx_survey_responses_submitted (submitted_at),
   CONSTRAINT chk_survey_consent CHECK (consent_given IN (0, 1))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 5. Normalized survey answers
+-- 6. Dedicated consent records table (separated from personal identifiers)
+CREATE TABLE IF NOT EXISTS survey_consent_records (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  response_id BIGINT UNSIGNED NOT NULL,
+  participant_consent TINYINT(1) NOT NULL,
+  guardian_consent TINYINT(1) NOT NULL DEFAULT 0,
+  age_group VARCHAR(32) NOT NULL,
+  consent_version VARCHAR(32) NOT NULL DEFAULT 'v1.0',
+  consented_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_consent_response (response_id),
+  CONSTRAINT fk_consent_response
+    FOREIGN KEY (response_id) REFERENCES survey_responses(id) ON DELETE CASCADE,
+  CONSTRAINT chk_consent_participant CHECK (participant_consent = 1)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 7. Normalized survey answers
 CREATE TABLE IF NOT EXISTS survey_response_answers (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   response_id BIGINT UNSIGNED NOT NULL,

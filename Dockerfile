@@ -12,6 +12,7 @@ COPY config ./config
 COPY controllers ./controllers
 COPY middleware ./middleware
 COPY routes ./routes
+COPY scripts ./scripts
 COPY services ./services
 COPY views ./views
 COPY public ./public
