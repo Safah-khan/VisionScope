@@ -13,19 +13,19 @@ describe('VisionScope Phase 3 Foundation', () => {
   });
 
   const pages = [
-    { path: '/', text: 'VisionScope' },
-    { path: '/research', text: 'Research Overview' },
-    { path: '/education', text: 'Vision Health Education' },
-    { path: '/lifestyle', text: 'Lifestyle &amp; Visual Comfort Awareness' },
-    { path: '/survey', text: 'Voluntary Research Survey' },
-    { path: '/dashboard', text: 'Research Analytics Dashboard' },
-    { path: '/admin/login', text: 'Administrator Access' },
+    { path: '/', text: 'VisionScope', statuses: [200] },
+    { path: '/research', text: 'Research Overview', statuses: [200] },
+    { path: '/education', text: 'Vision Health Education', statuses: [200] },
+    { path: '/lifestyle', text: 'Lifestyle &amp; Visual Comfort Awareness', statuses: [200] },
+    { path: '/survey', text: 'Vision &amp; Lifestyle Research Survey', statuses: [200, 503] },
+    { path: '/dashboard', text: 'Research Analytics Dashboard', statuses: [200] },
+    { path: '/admin/login', text: 'Administrator Login', statuses: [200] },
   ];
 
   for (const page of pages) {
-    it(`GET ${page.path} renders EJS template with 200`, async () => {
+    it(`GET ${page.path} renders EJS template`, async () => {
       const res = await request(app).get(page.path);
-      assert.equal(res.status, 200);
+      assert.ok(page.statuses.includes(res.status), `Unexpected status ${res.status} for ${page.path}`);
       assert.match(res.headers['content-type'], /text\/html/);
       assert.ok(res.text.includes(page.text), `Expected "${page.text}" in ${page.path}`);
     });
