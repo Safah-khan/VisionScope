@@ -44,3 +44,12 @@ datasets/processed/
 *.bak
 backups/
 sql/dumps/
+
+# Local AI assistant / IDE skill & config directories
+.agent/
+.agents/
+.gemini/
+.kiro/
+.opencode/
+.vscode/
+.idea/
