@@ -1,0 +1,11 @@
+{
+  "dataset_key": "kaggle_myopia_study",
+  "name": "Myopia Study (OLSM subset)",
+  "source_url": "https://www.kaggle.com/datasets/mscgeorges/myopia-study",
+  "license": "Requires verification on Kaggle dataset page (derived from OLSM study)",
+  "access_method": "Kaggle API (kaggle datasets download -d mscgeorges/myopia-study) or manual download",
+  "access_status": "auth_required_not_downloaded",
+  "checked_at_utc": "2026-12-03T13:50:53.954791+00:00",
+  "raw_files": [],
+  "note": "Kaggle requires user authentication (~/.kaggle/kaggle.json or KAGGLE_USERNAME/KAGGLE_KEY) or manual download."
+}

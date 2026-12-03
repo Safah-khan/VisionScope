@@ -1,0 +1,18 @@
+{
+  "dataset_key": "uci_refractive_errors",
+  "name": "Refractive errors",
+  "uci_id": 568,
+  "source_url": "https://archive.ics.uci.edu/dataset/568/refractive+errors",
+  "doi": "10.24432/C59C8H",
+  "license": "Not specified in UCI API (page shows 0 Bytes / missing archive)",
+  "access_method": "UCI static archive / ucimlrepo.fetch_ucirepo(id=568)",
+  "access_status": "unavailable_file_missing",
+  "checked_at_utc": "2026-12-03T13:50:22.217277+00:00",
+  "zip_http_status": 404,
+  "data_url_in_api": null,
+  "ucimlrepo_error": "\"Refractive errors\" dataset (id=568) exists in the repository, but is not available for import. Please select a dataset from this list: https://archive.ics.uci.edu/datasets?skip=0&take=10&sort=desc&orderBy=NumHits&search=&Python=true",
+  "reported_num_instances": 467,
+  "reported_num_features": 79,
+  "abstract": "Effect of life style and genetic on eye refractive errors.",
+  "raw_files": []
+}

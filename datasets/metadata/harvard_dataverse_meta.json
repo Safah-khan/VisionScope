@@ -1,0 +1,28 @@
+{
+  "dataset_key": "harvard_dataverse",
+  "name": "Impact of various types of near work and time spent outdoors at different times of day on visual acuity and refractive error among Chinese school-going children",
+  "persistent_id": "doi:10.7910/DVN/VRJXIG",
+  "source_url": "https://doi.org/10.7910/DVN/VRJXIG",
+  "license": "CC0 1.0",
+  "access_method": "Harvard Dataverse REST API (/api/access/datafile/<id>)",
+  "access_status": "downloaded",
+  "downloaded_at_utc": "2026-12-03T13:50:53.951739+00:00",
+  "raw_files": [
+    {
+      "filename": "SILI_Neil_myopic - for GEE.tab",
+      "file_id": 3241686,
+      "size_bytes": 17420973,
+      "content_type": "text/tab-separated-values",
+      "md5": "946ecb36fc1f443016907649ac9b21f7",
+      "relative_path": "datasets/raw/harvard_dataverse/SILI_Neil_myopic - for GEE.tab"
+    },
+    {
+      "filename": "SILI_Neil_myopic.tab",
+      "file_id": 3241687,
+      "size_bytes": 9638143,
+      "content_type": "text/tab-separated-values",
+      "md5": "940bcd371647ca2ea44da33070c9517a",
+      "relative_path": "datasets/raw/harvard_dataverse/SILI_Neil_myopic.tab"
+    }
+  ]
+}
