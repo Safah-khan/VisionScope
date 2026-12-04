@@ -1,0 +1,356 @@
+{
+  "generated_at_utc": "2026-12-04T17:02:31.809491+00:00",
+  "dataset_key": "harvard_dataverse_sili",
+  "dataset_name": "Harvard Dataverse \u2014 School-Going Children (Guan et al., 2019)",
+  "sample_size": 19934,
+  "research_questions": [
+    {
+      "research_question_id": "RQ1",
+      "research_question": "Is screen time associated with reported eye strain?",
+      "status": "unsupported",
+      "dataset_name": "Harvard Dataverse \u2014 School-Going Children (Guan et al., 2019)",
+      "variables_used": [],
+      "sample_size": 0,
+      "missing_value_count": null,
+      "statistical_method": null,
+      "test_statistic": null,
+      "p_value": null,
+      "effect_size": null,
+      "confidence_interval": null,
+      "interpretation": "Unsupported by Harvard Dataverse: the dataset records screen exposure (computer, phone, TV) but contains no eye-strain symptom variable. Evaluated separately via the Phase 4 Research Survey.",
+      "limitations": [
+        "No eye-strain variable in SILI_Neil_myopic.tab."
+      ],
+      "executed_at_utc": "2026-12-04T17:02:31.763231+00:00"
+    },
+    {
+      "research_question_id": "RQ2",
+      "research_question": "Is outdoor activity associated with myopia-related outcomes (ruva_se)?",
+      "status": "supported",
+      "dataset_name": "Harvard Dataverse \u2014 School-Going Children (Guan et al., 2019)",
+      "variables_used": [
+        "outdoora",
+        "ruva_se"
+      ],
+      "sample_size": 19934,
+      "missing_value_count": 0,
+      "statistical_method": "Chi-square test of independence (Pearson) + Cram\u00e9r's V",
+      "assumption_check": {
+        "min_expected_cell_count": 317.02,
+        "assumption_met_ge_5": true
+      },
+      "test_statistic": 14.2142,
+      "degrees_of_freedom": 2,
+      "p_value": 0.000819,
+      "effect_size": {
+        "metric": "Cram\u00e9r's V",
+        "value": 0.0267
+      },
+      "confidence_interval": null,
+      "group_rates": {
+        "0.0": {
+          "n": 1752,
+          "positive_count": 321,
+          "positive_pct": 18.32
+        },
+        "1.0": {
+          "n": 12367,
+          "positive_count": 2144,
+          "positive_pct": 17.34
+        },
+        "2.0": {
+          "n": 5815,
+          "positive_count": 1142,
+          "positive_pct": 19.64
+        }
+      },
+      "interpretation": "Observed statistically significant association (p < 0.05) between outdoora and ruva_se (Cram\u00e9r's V = 0.0267, n = 19934). Observational association only; does not establish causation.",
+      "limitations": [
+        "Cross-sectional observational data; cannot establish causality.",
+        "ruva_se is a visual-acuity + refractive screening proxy; cycloplegic SE1/SE2 is missing in 76.63% of rows.",
+        "Sample restricted to Grade 4-5 children in rural/northwest China."
+      ],
+      "executed_at_utc": "2026-12-04T17:02:31.775292+00:00"
+    },
+    {
+      "research_question_id": "RQ3",
+      "research_question": "Is family history associated with myopia-related outcomes?",
+      "status": "unsupported",
+      "dataset_name": "Harvard Dataverse \u2014 School-Going Children (Guan et al., 2019)",
+      "variables_used": [],
+      "sample_size": 0,
+      "missing_value_count": null,
+      "statistical_method": null,
+      "test_statistic": null,
+      "p_value": null,
+      "effect_size": null,
+      "confidence_interval": null,
+      "interpretation": "Unsupported by Harvard Dataverse: dadedu and momedu measure parental education, not parental myopia. Requires Kaggle Myopia Study (pending auth) or Research Survey responses.",
+      "limitations": [
+        "No parental myopia history column in SILI_Neil_myopic.tab."
+      ],
+      "executed_at_utc": "2026-12-04T17:02:31.775322+00:00"
+    },
+    {
+      "research_question_id": "RQ4",
+      "research_question": "Do vision-related patterns (ruva_se) differ across child age groups?",
+      "status": "partially_supported",
+      "dataset_name": "Harvard Dataverse \u2014 School-Going Children (Guan et al., 2019)",
+      "variables_used": [
+        "age_band",
+        "ruva_se"
+      ],
+      "sample_size": 19916,
+      "missing_value_count": 18,
+      "statistical_method": "Chi-square test of independence (Pearson) + Cram\u00e9r's V",
+      "assumption_check": {
+        "min_expected_cell_count": 596.1,
+        "assumption_met_ge_5": true
+      },
+      "test_statistic": 8.4121,
+      "degrees_of_freedom": 3,
+      "p_value": 0.03822,
+      "effect_size": {
+        "metric": "Cram\u00e9r's V",
+        "value": 0.0206
+      },
+      "confidence_interval": null,
+      "group_rates": {
+        "10": {
+          "n": 6991,
+          "positive_count": 1306,
+          "positive_pct": 18.68
+        },
+        "11": {
+          "n": 5965,
+          "positive_count": 1103,
+          "positive_pct": 18.49
+        },
+        "<=9": {
+          "n": 3295,
+          "positive_count": 588,
+          "positive_pct": 17.85
+        },
+        ">=12": {
+          "n": 3665,
+          "positive_count": 606,
+          "positive_pct": 16.53
+        }
+      },
+      "interpretation": "Observed statistically significant association (p < 0.05) between age_band and ruva_se (Cram\u00e9r's V = 0.0206, n = 19916). Observational association only; does not establish causation.",
+      "limitations": [
+        "Partially supported: 93.6% of participants are aged 9-12 (Grades 4-5); adult and elderly groups are absent.",
+        "Observational cross-sectional design."
+      ],
+      "executed_at_utc": "2026-12-04T17:02:31.785307+00:00"
+    },
+    {
+      "research_question_id": "RQ4b",
+      "research_question": "Is age correlated with mean LogMAR visual acuity (logmarm) in the child cohort?",
+      "status": "supported",
+      "dataset_name": "Harvard Dataverse \u2014 School-Going Children (Guan et al., 2019)",
+      "variables_used": [
+        "age",
+        "logmarm"
+      ],
+      "sample_size": 19916,
+      "missing_value_count": 18,
+      "statistical_method": "Spearman rank-order correlation",
+      "test_statistic": -0.0338,
+      "p_value": 1.842449e-06,
+      "effect_size": {
+        "metric": "Spearman rho",
+        "value": -0.0338
+      },
+      "confidence_interval": null,
+      "interpretation": "Spearman rho = -0.0338 (n = 19916) between age and logmarm. Non-causal observational correlation.",
+      "limitations": [
+        "Restricted to school-going children aged 7-18 (mostly 9-12)."
+      ],
+      "executed_at_utc": "2026-12-04T17:02:31.790774+00:00"
+    },
+    {
+      "research_question_id": "RQ5_studya",
+      "research_question": "Is after-school study (studya) associated with myopia-related outcome (ruva_se)?",
+      "status": "supported",
+      "dataset_name": "Harvard Dataverse \u2014 School-Going Children (Guan et al., 2019)",
+      "variables_used": [
+        "studya",
+        "ruva_se"
+      ],
+      "sample_size": 19934,
+      "missing_value_count": 0,
+      "statistical_method": "Chi-square test of independence (Pearson) + Cram\u00e9r's V",
+      "assumption_check": {
+        "min_expected_cell_count": 119.43,
+        "assumption_met_ge_5": true
+      },
+      "test_statistic": 44.6649,
+      "degrees_of_freedom": 2,
+      "p_value": 2.00046e-10,
+      "effect_size": {
+        "metric": "Cram\u00e9r's V",
+        "value": 0.0473
+      },
+      "confidence_interval": null,
+      "group_rates": {
+        "0.0": {
+          "n": 660,
+          "positive_count": 92,
+          "positive_pct": 13.94
+        },
+        "1.0": {
+          "n": 13486,
+          "positive_count": 2311,
+          "positive_pct": 17.14
+        },
+        "2.0": {
+          "n": 5788,
+          "positive_count": 1204,
+          "positive_pct": 20.8
+        }
+      },
+      "interpretation": "Observed statistically significant association (p < 0.05) between studya and ruva_se (Cram\u00e9r's V = 0.0473, n = 19934). Observational association only; does not establish causation.",
+      "limitations": [
+        "Self-reported 3-level categorical exposure (0/1/2) rather than continuous hours.",
+        "Cross-sectional observational design; association does not prove causation."
+      ],
+      "executed_at_utc": "2026-12-04T17:02:31.796935+00:00"
+    },
+    {
+      "research_question_id": "RQ5_phonea",
+      "research_question": "Is smartphone use (phonea) associated with myopia-related outcome (ruva_se)?",
+      "status": "supported",
+      "dataset_name": "Harvard Dataverse \u2014 School-Going Children (Guan et al., 2019)",
+      "variables_used": [
+        "phonea",
+        "ruva_se"
+      ],
+      "sample_size": 19934,
+      "missing_value_count": 0,
+      "statistical_method": "Chi-square test of independence (Pearson) + Cram\u00e9r's V",
+      "assumption_check": {
+        "min_expected_cell_count": 107.66,
+        "assumption_met_ge_5": true
+      },
+      "test_statistic": 10.1302,
+      "degrees_of_freedom": 2,
+      "p_value": 0.006313,
+      "effect_size": {
+        "metric": "Cram\u00e9r's V",
+        "value": 0.0225
+      },
+      "confidence_interval": null,
+      "group_rates": {
+        "0.0": {
+          "n": 13150,
+          "positive_count": 2298,
+          "positive_pct": 17.48
+        },
+        "1.0": {
+          "n": 6189,
+          "positive_count": 1191,
+          "positive_pct": 19.24
+        },
+        "2.0": {
+          "n": 595,
+          "positive_count": 118,
+          "positive_pct": 19.83
+        }
+      },
+      "interpretation": "Observed statistically significant association (p < 0.05) between phonea and ruva_se (Cram\u00e9r's V = 0.0225, n = 19934). Observational association only; does not establish causation.",
+      "limitations": [
+        "Self-reported 3-level categorical exposure (0/1/2) rather than continuous hours.",
+        "Cross-sectional observational design; association does not prove causation."
+      ],
+      "executed_at_utc": "2026-12-04T17:02:31.803391+00:00"
+    },
+    {
+      "research_question_id": "RQ5_computera",
+      "research_question": "Is computer use (computera) associated with myopia-related outcome (ruva_se)?",
+      "status": "supported",
+      "dataset_name": "Harvard Dataverse \u2014 School-Going Children (Guan et al., 2019)",
+      "variables_used": [
+        "computera",
+        "ruva_se"
+      ],
+      "sample_size": 19934,
+      "missing_value_count": 0,
+      "statistical_method": "Chi-square test of independence (Pearson) + Cram\u00e9r's V",
+      "assumption_check": {
+        "min_expected_cell_count": 149.1,
+        "assumption_met_ge_5": true
+      },
+      "test_statistic": 118.7626,
+      "degrees_of_freedom": 2,
+      "p_value": 1.62568e-26,
+      "effect_size": {
+        "metric": "Cram\u00e9r's V",
+        "value": 0.0772
+      },
+      "confidence_interval": null,
+      "group_rates": {
+        "0.0": {
+          "n": 15478,
+          "positive_count": 2554,
+          "positive_pct": 16.5
+        },
+        "1.0": {
+          "n": 3632,
+          "positive_count": 861,
+          "positive_pct": 23.71
+        },
+        "2.0": {
+          "n": 824,
+          "positive_count": 192,
+          "positive_pct": 23.3
+        }
+      },
+      "interpretation": "Observed statistically significant association (p < 0.05) between computera and ruva_se (Cram\u00e9r's V = 0.0772, n = 19934). Observational association only; does not establish causation.",
+      "limitations": [
+        "Self-reported 3-level categorical exposure (0/1/2) rather than continuous hours.",
+        "Cross-sectional observational design; association does not prove causation."
+      ],
+      "executed_at_utc": "2026-12-04T17:02:31.809468+00:00"
+    }
+  ],
+  "distributions": {
+    "dataset_name": "Harvard Dataverse \u2014 School-Going Children (Guan et al., 2019)",
+    "sample_size": 19934,
+    "age_band_distribution": {
+      "<=9": 3295,
+      "10": 6991,
+      "11": 5965,
+      ">=12": 3665,
+      "Missing": 18
+    },
+    "ruva_se_distribution": {
+      "Normal VA / No RUVA+SE (0)": 16327,
+      "Reduced VA + Refractive Indicator (1)": 3607
+    },
+    "ruva_distribution": {
+      "Passed Screening (0)": 14995,
+      "Reduced Uncorrected VA (1)": 4939
+    },
+    "outdoor_level_distribution": {
+      "None (0)": 1752,
+      "Moderate (1)": 12367,
+      "Higher (2)": 5815
+    },
+    "ruva_se_rate_by_outdoor_pct": {
+      "None (0)": 18.32,
+      "Moderate (1)": 17.34,
+      "Higher (2)": 19.64
+    },
+    "missingness_pct_by_column": {
+      "age": 0.09,
+      "wealthgroup": 4.64,
+      "n_outdoor": 4.29,
+      "a_outdoor": 4.31,
+      "se1": 76.63,
+      "se2": 76.63,
+      "ruva_se": 0.0,
+      "logmarm": 0.0
+    }
+  }
+}
