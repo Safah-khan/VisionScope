@@ -1,0 +1,17 @@
+{
+  "dataset_key": "pilot_survey_google_form",
+  "status": "missing_input",
+  "sample_size": 0,
+  "is_representative": false,
+  "exploratory_only": true,
+  "message": "Pilot survey CSV has not been provided yet. Place the exported Google Form CSV in datasets/raw/pilot_survey/.",
+  "expected_columns": [
+    "age_group",
+    "daily_screen_hours",
+    "daily_outdoor_hours",
+    "reported_eye_strain",
+    "corrective_lenses",
+    "family_history"
+  ],
+  "checked_at_utc": "2026-12-04T17:02:29.605618+00:00"
+}

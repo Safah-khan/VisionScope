@@ -1,0 +1,176 @@
+{
+  "dataset_key": "harvard_dataverse_sili",
+  "dataset_name": "Near Work, Outdoor Time & Visual Acuity in School-Going Children (Guan et al., 2019)",
+  "source_url": "https://doi.org/10.7910/DVN/VRJXIG",
+  "license": "CC0 1.0",
+  "processing_version": "1.0.0",
+  "processed_at_utc": "2026-12-04T17:02:28.408684+00:00",
+  "original_rows": 19934,
+  "original_columns": 78,
+  "processed_rows": 19934,
+  "processed_columns": 37,
+  "removed_rows": 0,
+  "duplicate_rows_detected": 0,
+  "duplicate_student_ids": 0,
+  "invalid_numeric_coercions": {},
+  "se_outliers_flagged": 1,
+  "missing_value_handling": "Preserved as NaN; no imputation or row deletion applied.",
+  "dropped_columns_note": "Excluded 5 garbled-encoding administrative text columns (province, prefecture, county, town, schname) and secondary subset/redundant flags; raw file remains unmodified.",
+  "missing_summary": {
+    "studentid": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "schid": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "gansu": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "grade": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "age": {
+      "missing_count": 18,
+      "missing_pct": 0.09
+    },
+    "male": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "bboarding": {
+      "missing_count": 32,
+      "missing_pct": 0.16
+    },
+    "dadedu": {
+      "missing_count": 72,
+      "missing_pct": 0.36
+    },
+    "momedu": {
+      "missing_count": 127,
+      "missing_pct": 0.64
+    },
+    "pamigrant": {
+      "missing_count": 187,
+      "missing_pct": 0.94
+    },
+    "wealth": {
+      "missing_count": 924,
+      "missing_pct": 4.64
+    },
+    "wealthgroup": {
+      "missing_count": 924,
+      "missing_pct": 4.64
+    },
+    "logmar1": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "logmar2": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "logmarl": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "logmarr": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "logmarm": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "ruva": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "ruva_se": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "failscreening": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "se1": {
+      "missing_count": 15275,
+      "missing_pct": 76.63
+    },
+    "se2": {
+      "missing_count": 15275,
+      "missing_pct": 76.63
+    },
+    "computerd": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "phoned": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "tvd": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "studyd": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "outdoord": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "computera": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "phonea": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "tva": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "studya": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "outdoora": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "b_outdoor": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "n_outdoor": {
+      "missing_count": 855,
+      "missing_pct": 4.29
+    },
+    "a_outdoor": {
+      "missing_count": 860,
+      "missing_pct": 4.31
+    },
+    "se_outlier_flag": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "age_band": {
+      "missing_count": 18,
+      "missing_pct": 0.09
+    }
+  },
+  "limitations": [
+    "Cross-sectional observational survey of Grade 4-5 children in rural/northwest China (93.6% aged 9-12).",
+    "SE1/SE2 missing in 76.63% of rows (measured selectively on a subset).",
+    "No eye-strain symptom column and no parental myopia history column."
+  ],
+  "raw_file_path": "datasets/raw/harvard_dataverse/SILI_Neil_myopic.tab",
+  "processed_file_path": "datasets/processed/harvard_dataverse_clean.csv"
+}
