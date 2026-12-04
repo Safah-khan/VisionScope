@@ -1,0 +1,160 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+  <div class="max-w-3xl">
+    <h1 class="text-3xl font-bold text-[#0F172A]">Research Analytics Dashboard</h1>
+    <p class="mt-2 text-[#475569]">
+      Exploratory statistical summaries and data-quality metrics from verified datasets. Observational associations do not establish causation, and this platform does not provide medical diagnosis.
+    </p>
+  </div>
+
+  <% if (!summary.hasData) { %>
+    <section class="mt-8 bg-white border border-[#CBD5E1] rounded-md p-6" role="status">
+      <h2 class="text-lg font-semibold text-[#1E3A5F]">No Analysis Results Available Yet</h2>
+      <p class="mt-2 text-sm text-[#475569]">
+        Statistical results have not been generated yet. Run the Python preprocessing and statistical analysis pipeline to populate this dashboard.
+      </p>
+    </section>
+  <% } else { %>
+    <% const proc = summary.processing; %>
+    <% const stats = summary.statistics; %>
+    <% const dist = stats.distributions; %>
+
+    <!-- Dataset Overview & Data Quality -->
+    <section class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white border border-[#CBD5E1] rounded-md p-5">
+        <p class="text-xs font-medium uppercase tracking-wide text-[#475569]">Verified Cohort</p>
+        <p class="mt-1 text-2xl font-bold tabular-nums text-[#1E3A5F]"><%= proc.processed_rows.toLocaleString() %></p>
+        <p class="mt-1 text-xs text-[#475569]">Harvard Dataverse (CC0 1.0)</p>
+      </div>
+      <div class="bg-white border border-[#CBD5E1] rounded-md p-5">
+        <p class="text-xs font-medium uppercase tracking-wide text-[#475569]">Processed Columns</p>
+        <p class="mt-1 text-2xl font-bold tabular-nums text-[#1E3A5F]"><%= proc.processed_columns %> <span class="text-sm font-normal text-[#475569]">of <%= proc.original_columns %></span></p>
+        <p class="mt-1 text-xs text-[#475569]">Raw file preserved unmodified</p>
+      </div>
+      <div class="bg-white border border-[#CBD5E1] rounded-md p-5">
+        <p class="text-xs font-medium uppercase tracking-wide text-[#475569]">Duplicates &amp; Outliers</p>
+        <p class="mt-1 text-2xl font-bold tabular-nums text-[#1E3A5F]"><%= proc.duplicate_rows_detected %> / <%= proc.se_outliers_flagged %></p>
+        <p class="mt-1 text-xs text-[#475569]">0 duplicates; 1 SE outlier flagged</p>
+      </div>
+      <div class="bg-white border border-[#CBD5E1] rounded-md p-5">
+        <p class="text-xs font-medium uppercase tracking-wide text-[#475569]">Reduced VA + SE Rate</p>
+        <p class="mt-1 text-2xl font-bold tabular-nums text-[#2563EB]">
+          <%= ((dist.ruva_se_distribution['Reduced VA + Refractive Indicator (1)'] / dist.sample_size) * 100).toFixed(1) %>%
+        </p>
+        <p class="mt-1 text-xs text-[#475569]">3,607 of 19,934 students</p>
+      </div>
+    </section>
+
+    <!-- Chart.js Visualizations -->
+    <section class="mt-10 grid md:grid-cols-2 gap-6">
+      <div class="bg-white border border-[#CBD5E1] rounded-md p-5">
+        <h2 class="text-lg font-semibold text-[#1E3A5F]">Age-Band Distribution</h2>
+        <p class="text-xs text-[#475569] mt-0.5">Source: Harvard Dataverse (Guan et al., 2019) · n = <%= dist.sample_size.toLocaleString() %> (18 missing)</p>
+        <div class="mt-4 h-64">
+          <canvas id="chart-age-dist"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#CBD5E1] rounded-md p-5">
+        <h2 class="text-lg font-semibold text-[#1E3A5F]">Visual Acuity + Refractive Indicator (ruva_se)</h2>
+        <p class="text-xs text-[#475569] mt-0.5">Source: Harvard Dataverse · n = <%= dist.sample_size.toLocaleString() %></p>
+        <div class="mt-4 h-64">
+          <canvas id="chart-ruva-dist"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#CBD5E1] rounded-md p-5">
+        <h2 class="text-lg font-semibold text-[#1E3A5F]">RUVA+SE Rate by Outdoor Activity Level</h2>
+        <p class="text-xs text-[#475569] mt-0.5">Source: Harvard Dataverse (outdoorA) · n = <%= dist.sample_size.toLocaleString() %></p>
+        <div class="mt-4 h-64">
+          <canvas id="chart-outdoor-rate"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#CBD5E1] rounded-md p-5">
+        <h2 class="text-lg font-semibold text-[#1E3A5F]">Missing-Value Overview (%)</h2>
+        <p class="text-xs text-[#475569] mt-0.5">Source: Harvard Dataverse · Key analysis &amp; clinical columns</p>
+        <div class="mt-4 h-64">
+          <canvas id="chart-missingness"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistical Analysis Results Table -->
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold text-[#1E3A5F]">Research Question Statistical Results</h2>
+      <p class="mt-1 text-sm text-[#475569]">
+        Unsupported questions are explicitly marked rather than estimated or fabricated.
+      </p>
+      <div class="mt-4 overflow-x-auto bg-white border border-[#CBD5E1] rounded-md">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-[#E9EEF5] text-[#0F172A]">
+            <tr>
+              <th class="px-4 py-3 border-b border-[#CBD5E1]">ID</th>
+              <th class="px-4 py-3 border-b border-[#CBD5E1]">Research Question</th>
+              <th class="px-4 py-3 border-b border-[#CBD5E1]">Status</th>
+              <th class="px-4 py-3 border-b border-[#CBD5E1]">Sample (n)</th>
+              <th class="px-4 py-3 border-b border-[#CBD5E1]">Method</th>
+              <th class="px-4 py-3 border-b border-[#CBD5E1]">Statistic / p-value</th>
+              <th class="px-4 py-3 border-b border-[#CBD5E1]">Effect Size</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#CBD5E1]">
+            <% stats.research_questions.forEach((rq) => { %>
+              <tr>
+                <td class="px-4 py-3 font-mono text-xs font-semibold"><%= rq.research_question_id %></td>
+                <td class="px-4 py-3 max-w-sm">
+                  <p class="font-medium text-[#0F172A]"><%= rq.research_question %></p>
+                  <p class="mt-1 text-xs text-[#475569]"><%= rq.interpretation %></p>
+                </td>
+                <td class="px-4 py-3">
+                  <% if (rq.status === 'supported') { %>
+                    <span class="px-2 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-800">Supported</span>
+                  <% } else if (rq.status === 'partially_supported') { %>
+                    <span class="px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-amber-900">Partial</span>
+                  <% } else { %>
+                    <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700">Unsupported</span>
+                  <% } %>
+                </td>
+                <td class="px-4 py-3 tabular-nums"><%= rq.sample_size ? rq.sample_size.toLocaleString() : '—' %></td>
+                <td class="px-4 py-3 text-xs"><%= rq.statistical_method || '—' %></td>
+                <td class="px-4 py-3 tabular-nums text-xs">
+                  <% if (rq.test_statistic !== null) { %>
+                    stat = <%= rq.test_statistic %><br />p = <%= rq.p_value %>
+                  <% } else { %>
+                    —
+                  <% } %>
+                </td>
+                <td class="px-4 py-3 tabular-nums text-xs">
+                  <%= rq.effect_size ? `${rq.effect_size.metric}: ${rq.effect_size.value}` : '—' %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Independent Pilot Survey Section -->
+    <section class="mt-10 bg-white border border-[#CBD5E1] rounded-md p-6">
+      <h2 class="text-xl font-semibold text-[#1E3A5F]">Pilot Survey (Google Form — Independent Section)</h2>
+      <% if (!summary.pilotSurvey || summary.pilotSurvey.status === 'missing_input') { %>
+        <p class="mt-2 text-sm text-[#475569]">
+          <strong>Status:</strong> Awaiting exported CSV (<code>datasets/raw/pilot_survey/</code>). Pilot responses (n = 9) are kept strictly separate from external research datasets and are never fabricated.
+        </p>
+      <% } else { %>
+        <p class="mt-2 text-sm text-[#475569]">
+          <strong>Exploratory Pilot Sample (n = <%= summary.pilotSurvey.sample_size %>):</strong> <%= summary.pilotSurvey.disclaimer %>
+        </p>
+      <% } %>
+    </section>
+
+    <script id="dashboard-data" type="application/json"><%- JSON.stringify(dist) %></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="/js/dashboard.js"></script>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

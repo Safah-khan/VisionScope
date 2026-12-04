@@ -7,6 +7,7 @@ const morgan = require('morgan');
 const indexRoutes = require('./routes/index');
 const surveyRoutes = require('./routes/surveyRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const analysisRoutes = require('./routes/analysisRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -51,6 +52,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRoutes);
 app.use('/', surveyRoutes);
 app.use('/', adminRoutes);
+app.use('/', analysisRoutes);
 
 // Error handling
 app.use(notFoundHandler);
